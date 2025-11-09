@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Dodaj użytkownika{% endblock %}
+
+{% block content %}
+<h2>Dodaj użytkownika</h2>
+
+{% if error %}
+  <div style="background:#ffeaea; border:1px solid #f5b4b4; color:#a40000; padding:10px; border-radius:6px; margin-bottom:14px;">
+    {{ error }}
+  </div>
+{% endif %}
+
+{% if success %}
+  <div style="background:#eaffea; border:1px solid #b4f5b4; color:#006400; padding:10px; border-radius:6px; margin-bottom:14px;">
+    {{ success }}
+  </div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('add_user') }}">
+  <label>Login:<br>
+    <input name="login" required>
+  </label><br>
+
+  <label>Imię:<br>
+    <input name="first_name" required>
+  </label><br>
+
+  <label>Nazwisko:<br>
+    <input name="last_name" required>
+  </label><br>
+
+  <label>Data urodzenia:<br>
+    <input name="birth_date" type="date" required max="{{ date.today().isoformat() }}">
+  </label><br>
+
+  <button type="submit">Dodaj użytkownika</button>
+</form>
+{% endblock %}

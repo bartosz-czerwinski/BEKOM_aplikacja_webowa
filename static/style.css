@@ -1,0 +1,274 @@
+/* ==========================
+   𝙏𝙤𝙙𝙤𝘼𝙥𝙥 - Styl główny (2025)
+   Czysty, nowoczesny wygląd
+   ========================== */
+
+:root {
+  --bg: #f5f6fa;
+  --card-bg: #ffffff;
+  --primary: #0077cc;
+  --primary-hover: #005fa3;
+  --text: #222;
+  --muted: #666;
+  --border: #e0e4e8;
+  --radius: 10px;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+/* Reset i układ podstawowy */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ====== Nagłówek ====== */
+header {
+  background: var(--primary);
+  color: white;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: 500;
+}
+
+header a:hover {
+  text-decoration: underline;
+}
+
+/* ====== Główna zawartość ====== */
+main {
+  max-width: 1100px;
+  width: 90%;
+  margin: 40px auto;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 30px;
+}
+
+/* ====== Formularze ====== */
+form {
+  margin-bottom: 20px;
+}
+
+input,
+select,
+textarea {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  font-size: 15px;
+  width: auto;
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+/* ====== Formularz wyszukiwania ====== */
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.search-form input[type="text"] {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.search-form button {
+  padding: 10px 18px;
+  background-color: var(--primary);
+  border-radius: var(--radius);
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.search-form a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ====== Lista użytkowników ====== */
+.users-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.users-list li a {
+  display: block;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.users-list li a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ====== Tabela z zadaniami ====== */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  font-size: 15px;
+}
+
+th {
+  background: #f1f3f5;
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 2px solid var(--border);
+  font-weight: 600;
+}
+
+td {
+  background: #fff;
+  padding: 16px 18px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+tr:hover td {
+  background: #f9f9f9;
+}
+
+/* ====== Statusy ====== */
+.status-done {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.status-pending {
+  color: #b71c1c;
+  font-weight: 600;
+}
+
+/* ====== Przyciski ====== */
+.btn-status {
+  background-color: #2e7d32;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.btn-status:hover {
+  background-color: #3fa141;
+}
+
+.btn-delete {
+  background-color: #c62828;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.btn-delete:hover {
+  background-color: #e53935;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+/* ====== Dodatki ====== */
+a.btn-clear {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+a.btn-clear:hover {
+  text-decoration: underline;
+}
+
+h2 {
+  font-size: 22px;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+h3 {
+  font-size: 18px;
+  margin-top: 25px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+/* ====== Stopka ====== */
+footer {
+  text-align: center;
+  padding: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}

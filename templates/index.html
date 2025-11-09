@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Lista zadań{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2>Wszystkie zadania</h2>
+
+  <form method="GET" action="{{ url_for('index') }}" class="search-form">
+    <input type="text" name="q" placeholder="Szukaj po tytule..." value="{{ search_query }}">
+    <button type="submit" class="btn-primary">Szukaj</button>
+    {% if search_query %}
+      <a href="{{ url_for('index') }}" class="btn-clear">Wyczyść</a>
+    {% endif %}
+  </form>
+
+  {% if tasks %}
+  <div class="table-wrapper">
+    <table class="task-table">
+      <thead>
+        <tr>
+          <th>Tytuł</th>
+          <th>Opis</th>
+          <th>Termin</th>
+          <th>Przypisano</th>
+          <th>Status</th>
+          <th>Akcje</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tasks %}
+        <tr>
+          <td><strong>{{ t.title }}</strong></td>
+          <td>{{ t.description }}</td>
+          <td>{{ t.due_date }}</td>
+          <td>
+            {% if t.first_name %}
+              {{ t.first_name }} {{ t.last_name }} ({{ t.login }})
+            {% else %}
+              <em>Nieprzypisane</em>
+            {% endif %}
+          </td>
+          <td>
+            {% if t.is_completed %}
+              <span class="status-done">Wykonane</span>
+            {% else %}
+              <span class="status-pending">Niewykonane</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('toggle_task', task_id=t.id) }}" class="btn-status">Zmień status</a>
+            <a href="{{ url_for('delete_task', task_id=t.id) }}" class="btn-delete" onclick="return confirm('Na pewno usunąć to zadanie?');">Usuń</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p><em>Brak zadań do wyświetlenia.</em></p>
+  {% endif %}
+</div>
+{% endblock %}

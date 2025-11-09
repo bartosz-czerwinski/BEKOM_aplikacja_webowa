@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}TodoApp{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <!-- ====== Nagłówek ====== -->
+  <header>
+    <div>
+      <h1><a href="{{ url_for('index') }}">🗒️ TodoApp</a></h1>
+    </div>
+    <nav>
+      <a href="{{ url_for('users') }}">Użytkownicy</a>
+      <a href="{{ url_for('add_user') }}">Dodaj użytkownika</a>
+      <a href="{{ url_for('add_task_global') }}">Dodaj zadanie</a>
+    </nav>
+  </header>
+
+  <!-- ====== Główna zawartość ====== -->
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <!-- ====== Stopka ====== -->
+  <footer>
+    <p>Laboratorium bezpieczeństwa aplikacji webowych © 2025</p>
+  </footer>
+</body>
+</html>

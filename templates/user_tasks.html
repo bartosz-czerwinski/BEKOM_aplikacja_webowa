@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Zadania użytkownika{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2>Zadania użytkownika: {{ user.first_name }} {{ user.last_name }} ({{ user.login }})</h2>
+
+  <form method="get" action="{{ url_for('user_page', user_id=user.id) }}" class="search-form">
+    <input type="text" name="q" placeholder="🔎 Szukaj po tytule..." value="{{ q }}">
+    <button type="submit" class="btn-primary">Szukaj</button>
+    <a href="{{ url_for('user_page', user_id=user.id) }}" class="btn-clear">Wyczyść</a>
+  </form>
+
+  <h3>Dodaj nowe zadanie (przypisane do tego użytkownika)</h3>
+  <form method="post" action="{{ url_for('user_page', user_id=user.id) }}" class="add-form">
+    <input type="text" name="title" placeholder="Tytuł" required>
+    <input type="text" name="description" placeholder="Opis" required>
+    <input type="date" name="due_date" required>
+    <button type="submit" class="btn-primary">Dodaj i przypisz</button>
+  </form>
+
+  <h3>Lista zadań</h3>
+
+  {% if tasks %}
+  <div class="table-wrapper">
+    <table class="task-table">
+      <thead>
+        <tr>
+          <th>Tytuł</th>
+          <th>Opis</th>
+          <th>Termin</th>
+          <th>Status</th>
+          <th>Akcje</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tasks %}
+        <tr>
+          <td><strong>{{ t.title }}</strong></td>
+          <td>{{ t.description }}</td>
+          <td>{{ t.due_date }}</td>
+          <td>
+            {% if t.is_completed %}
+              <span class="status-done">Wykonane</span>
+            {% else %}
+              <span class="status-pending">Niewykonane</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('toggle_task', task_id=t.id) }}" class="btn-status">Zmień status</a>
+            <a href="{{ url_for('delete_task', task_id=t.id) }}" class="btn-delete" onclick="return confirm('Na pewno usunąć to zadanie?');">Usuń</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p><em>Brak zadań dla tego użytkownika.</em></p>
+  {% endif %}
+
+  <p style="margin-top: 20px;">
+    <a href="{{ url_for('users') }}">← Wróć do listy użytkowników</a>
+  </p>
+</div>
+{% endblock %}
