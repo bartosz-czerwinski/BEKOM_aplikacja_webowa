@@ -5,17 +5,21 @@
 <div class="container">
   <h2>Zadania użytkownika: {{ user.first_name }} {{ user.last_name }} ({{ user.login }})</h2>
 
-  <form method="get" action="{{ url_for('user_page', user_id=user.id) }}" class="search-form">
+  <form method="POST" action="{{ url_for('user_page', user_id=user.id) }}" class="search-form">
+    <input type="hidden" name="mode" value="search">
     <input type="text" name="q" placeholder="🔎 Szukaj po tytule..." value="{{ q }}">
     <button type="submit" class="btn-primary">Szukaj</button>
     <a href="{{ url_for('user_page', user_id=user.id) }}" class="btn-clear">Wyczyść</a>
   </form>
 
   <h3>Dodaj nowe zadanie (przypisane do tego użytkownika)</h3>
-  <form method="post" action="{{ url_for('user_page', user_id=user.id) }}" class="add-form">
+    <form method="POST" action="{{ url_for('user_page', user_id=user.id) }}" class="add-form">
+    <input type="hidden" name="mode" value="add">
+
     <input type="text" name="title" placeholder="Tytuł" required>
     <input type="text" name="description" placeholder="Opis" required>
     <input type="date" name="due_date" required>
+
     <button type="submit" class="btn-primary">Dodaj i przypisz</button>
   </form>
 

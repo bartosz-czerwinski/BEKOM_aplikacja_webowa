@@ -5,9 +5,10 @@
 <div class="container">
   <h2>Wszystkie zadania</h2>
 
-  <form method="GET" action="{{ url_for('index') }}" class="search-form">
+  <form method="POST" action="{{ url_for('index') }}" class="search-form">
     <input type="text" name="q" placeholder="Szukaj po tytule..." value="{{ search_query }}">
     <button type="submit" class="btn-primary">Szukaj</button>
+
     {% if search_query %}
       <a href="{{ url_for('index') }}" class="btn-clear">Wyczyść</a>
     {% endif %}
@@ -29,9 +30,9 @@
       <tbody>
         {% for t in tasks %}
         <tr>
-          <td><strong>{{ t.title }}</strong></td>
-          <td>{{ t.description }}</td>
-          <td>{{ t.due_date }}</td>
+          <td><strong>{{ t.title | safe}}</strong></td>
+          <td>{{ t.description | safe}}</td>
+          <td>{{ t.due_date | safe}}</td>
           <td>
             {% if t.first_name %}
               {{ t.first_name }} {{ t.last_name }} ({{ t.login }})
